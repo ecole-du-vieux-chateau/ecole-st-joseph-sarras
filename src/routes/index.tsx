@@ -1,5 +1,6 @@
+import { useEffect, useState } from "react";
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { HandHeart, HeartHandshake, ShieldCheck, Trophy, ArrowRight, Users, Landmark, BookOpen, Home } from "lucide-react";
+import { HandHeart, HeartHandshake, ShieldCheck, Trophy, ArrowRight, Users, Landmark, BookOpen, Home, X } from "lucide-react";
 const heroAsset = "/images/facade-ecole-entree.png";
 const classeAsset = "/images/photo-travail-classe-enfants.jpg";
 const fresqueAsset = "/images/photo-activite-fresque-cour-flou.jpg";
@@ -72,9 +73,58 @@ const FIGURES = [
   { icon: Home, value: "Taille humaine", label: "Une structure familiale et chaleureuse" },
 ];
 
+const POPUP_STORAGE_KEY = "popup-marche-noel-2026-ferme";
+// Affiche visible jusqu'au 19 décembre 2026 inclus (masquée à partir du 20).
+const POPUP_DATE_FIN = new Date(2026, 11, 20);
+
+function MarcheNoelPopup() {
+  const [visible, setVisible] = useState(false);
+
+  useEffect(() => {
+    if (new Date() >= POPUP_DATE_FIN) return;
+    if (sessionStorage.getItem(POPUP_STORAGE_KEY)) return;
+    const timer = window.setTimeout(() => setVisible(true), 600);
+    return () => window.clearTimeout(timer);
+  }, []);
+
+  if (!visible) return null;
+
+  const fermer = () => {
+    sessionStorage.setItem(POPUP_STORAGE_KEY, "1");
+    setVisible(false);
+  };
+
+  return (
+    <div
+      className="fixed inset-0 z-50 flex items-center justify-center bg-foreground/60 p-4 backdrop-blur-sm"
+      role="dialog"
+      aria-modal="true"
+      aria-label="Marché de Noël de l'école, samedi 19 décembre"
+      onClick={fermer}
+    >
+      <div className="relative" onClick={(event) => event.stopPropagation()}>
+        <button
+          type="button"
+          onClick={fermer}
+          aria-label="Fermer l'annonce"
+          className="absolute -right-3 -top-3 z-10 flex size-9 items-center justify-center rounded-full bg-foreground text-background shadow-lg transition-transform hover:scale-105"
+        >
+          <X className="size-5" aria-hidden />
+        </button>
+        <img
+          src="/images/affiche-marche-noel-2026.jpg"
+          alt="Affiche du marché de Noël de l'École du Vieux Château : samedi 19 décembre de 10h à 17h, place Bochirol et salle des fêtes de Sarras"
+          className="max-h-[85vh] w-auto max-w-full rounded-2xl shadow-2xl"
+        />
+      </div>
+    </div>
+  );
+}
+
 function Index() {
   return (
     <>
+      <MarcheNoelPopup />
       {/* Hero */}
       <section className="relative">
         <img
