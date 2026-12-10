@@ -58,6 +58,8 @@ const photoSortieEglise = "/images/photo-sortie-eglise-flou.jpg";
 const photoSortieCommemoration = "/images/photo-sortie-commemoration-flou.jpg";
 const photoSortiePiscineToboggan = "/images/photo-sortie-piscine-toboggan-flou.jpg";
 const photoSortiePiscineGroupe = "/images/photo-sortie-piscine-groupe-flou.jpg";
+const photoSortieLanternesEglise1 = "/images/photo-sortie-lanternes-eglise-1.jpg";
+const photoSortieLanternesEglise2 = "/images/photo-sortie-lanternes-eglise-2.jpg";
 
 import { PageHero } from "@/components/page-hero";
 
@@ -143,6 +145,8 @@ const PHOTOS: { src: string; alt: string; category: Exclude<Category, "Tout" | "
   { src: photoSortieCommemoration, alt: "Participation des enfants à une commémoration au monument aux morts", category: "Sorties scolaires" },
   { src: photoSortiePiscineToboggan, alt: "Descente du toboggan aquatique pendant une sortie à la piscine", category: "Sorties scolaires" },
   { src: photoSortiePiscineGroupe, alt: "Enfants écoutant un maître-nageur au bord de la piscine", category: "Sorties scolaires" },
+  { src: photoSortieLanternesEglise1, alt: "Veillée du 8 décembre à l'église : les enfants assis avec leurs lanternes illuminées", category: "Sorties scolaires" },
+  { src: photoSortieLanternesEglise2, alt: "Les enfants en cercle, lanternes allumées, lors de la veillée du 8 décembre", category: "Sorties scolaires" },
 ];
 
 function GaleriePage() {
