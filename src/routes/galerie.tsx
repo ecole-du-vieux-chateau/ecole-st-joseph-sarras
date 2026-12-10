@@ -145,8 +145,8 @@ const PHOTOS: { src: string; alt: string; category: Exclude<Category, "Tout" | "
   { src: photoSortieCommemoration, alt: "Participation des enfants à une commémoration au monument aux morts", category: "Sorties scolaires" },
   { src: photoSortiePiscineToboggan, alt: "Descente du toboggan aquatique pendant une sortie à la piscine", category: "Sorties scolaires" },
   { src: photoSortiePiscineGroupe, alt: "Enfants écoutant un maître-nageur au bord de la piscine", category: "Sorties scolaires" },
-  { src: photoSortieLanternesEglise1, alt: "Veillée du 8 décembre à l'église : les enfants assis avec leurs lanternes illuminées", category: "Sorties scolaires" },
-  { src: photoSortieLanternesEglise2, alt: "Les enfants en cercle, lanternes allumées, lors de la veillée du 8 décembre", category: "Sorties scolaires" },
+  { src: photoSortieLanternesEglise1, alt: "Fête de l'Immaculée Conception : les enfants assis à l'église avec leurs lanternes illuminées", category: "Sorties scolaires" },
+  { src: photoSortieLanternesEglise2, alt: "Fête de l'Immaculée Conception : les enfants en cercle, lanternes allumées", category: "Sorties scolaires" },
 ];
 
 function GaleriePage() {
